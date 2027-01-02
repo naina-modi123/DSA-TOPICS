@@ -1,0 +1,17 @@
+class Solution {
+    public int secondHighest(String s) {
+        int largest = -1;
+        int secLargest = -1;
+        for(char ch : s.toCharArray()){
+            if(ch >= '0' && ch <= '9'){
+                if((ch - '0') > largest && (ch - '0') > secLargest){
+                    secLargest = largest;
+                    largest = (ch - '0');
+                }else if((ch - '0') < largest && (ch - '0') > secLargest){
+                    secLargest = (ch - '0');
+                }
+            }
+        }
+        return secLargest;
+    }
+}
